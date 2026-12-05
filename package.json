@@ -1,0 +1,17 @@
+{
+  "name": "trendex-intelligence-platform",
+  "version": "1.0.0",
+  "description": "Professional Trading Guide Landing Website & Admin Panel (MERN Stack)",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,green\" \"npm run dev:server\" \"npm run dev:client\"",
+    "build:client": "npm --prefix client run build",
+    "build": "npm run build:client",
+    "start": "npm --prefix server start",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
