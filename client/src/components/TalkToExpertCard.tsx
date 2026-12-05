@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, User, HelpCircle, Shield } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, User, HelpCircle, Shield, X } from 'lucide-react';
 import { submitTalkToExpert } from '../services/api';
 
 interface TalkToExpertCardProps {
   services: { title: string }[];
   defaultService?: string;
   onSuccess?: () => void;
+  onClose?: () => void;
+  isModal?: boolean;
 }
 
 export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
   services,
   defaultService,
   onSuccess,
+  onClose,
+  isModal = false,
 }) => {
   const [fullName, setFullName] = useState('');
   const [whatsappNumber, setWhatsappNumber] = useState('');
@@ -64,7 +68,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
         whatsappNumber: cleanedNumber,
         interestedService,
         question: question.trim(),
-        source: 'Talk to an Expert Form',
+        source: isModal ? '5s Flash Popup Form' : 'Talk to an Expert Form',
       });
 
       if (res.success) {
@@ -90,21 +94,34 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
     setError(null);
   };
 
+  const consentId = isModal ? 'modal-expert-consent' : 'inline-expert-consent';
+
   return (
     <div
-      id="talk-expert-card"
-      className="relative rounded-2xl bg-[#0C0C10] border border-[#262630] shadow-2xl p-6 sm:p-7"
+      id={isModal ? undefined : 'talk-expert-card'}
+      className="relative w-full max-w-md mx-auto rounded-2xl bg-[#0C0C10] border border-[#262630] shadow-2xl p-5 sm:p-6"
     >
       <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-brand-gold/80 to-transparent" />
 
-      <div className="mb-5">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close Talk to an Expert popup"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#191920] transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      )}
+
+      <div className="mb-4 pr-6">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-gold">
           Free Consultation
         </span>
-        <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
+        <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
           Talk to an Expert
         </h3>
-        <p className="text-xs sm:text-sm text-slate-300 mt-1">
+        <p className="text-xs text-slate-300 mt-1">
           Share your learning interest and our educator will reach out on WhatsApp.
         </p>
       </div>
@@ -128,16 +145,16 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           {error && (
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs">
+            <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1">
               Full Name <span className="text-brand-gold">*</span>
             </label>
             <div className="relative">
@@ -150,13 +167,13 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Enter your full name"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1">
               WhatsApp Number <span className="text-brand-gold">*</span>
             </label>
             <div className="relative flex">
@@ -170,20 +187,20 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value.replace(/\D/g, ''))}
                 placeholder="10-digit WhatsApp number"
-                className="w-full pl-3 pr-3 py-2.5 rounded-r-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
+                className="w-full pl-3 pr-3 py-2 rounded-r-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1">
               Interested Service <span className="text-brand-gold">*</span>
             </label>
             <div className="relative">
               <select
                 value={interestedService}
                 onChange={(e) => setInterestedService(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-lg bg-black border border-[#262630] text-white text-sm focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-black border border-[#262630] text-white text-sm focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
               >
                 {services && services.length > 0 ? (
                   services.map((svc) => (
@@ -211,7 +228,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300 mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1">
               Your Question <span className="text-slate-500 font-normal">(Optional)</span>
             </label>
             <div className="relative">
@@ -231,12 +248,12 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
           <div className="flex items-start gap-2 pt-0.5">
             <input
               type="checkbox"
-              id="expert-consent"
+              id={consentId}
               checked={agreeConsent}
               onChange={(e) => setAgreeConsent(e.target.checked)}
               className="mt-0.5 h-3.5 w-3.5 rounded border-[#262630] bg-black text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"
             />
-            <label htmlFor="expert-consent" className="text-[11px] text-slate-400 leading-tight cursor-pointer">
+            <label htmlFor={consentId} className="text-[11px] text-slate-400 leading-tight cursor-pointer">
               I consent to receive educational guidance on WhatsApp. Your contact details remain confidential.
             </label>
           </div>
@@ -244,7 +261,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -261,7 +278,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
         </form>
       )}
 
-      <div className="mt-4 pt-3 border-t border-[#1E1E26] flex items-center justify-center gap-2 text-[11px] text-slate-400">
+      <div className="mt-3.5 pt-3 border-t border-[#1E1E26] flex items-center justify-center gap-2 text-[11px] text-slate-400">
         <Shield className="w-3.5 h-3.5 text-brand-gold" />
         <span>Strictly educational guidance. No tips or spam.</span>
       </div>

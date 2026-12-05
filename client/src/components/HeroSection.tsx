@@ -8,12 +8,14 @@ interface HeroSectionProps {
   services: Service[];
   onOpenFreeGuide: () => void;
   selectedServiceForForm?: string;
+  onExpertSubmitted?: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   services,
   onOpenFreeGuide,
   selectedServiceForForm,
+  onExpertSubmitted,
 }) => {
   const { settings } = useSettings();
 
@@ -124,11 +126,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Hero Column: Talk to an Expert Form Card */}
-          <div className="lg:col-span-5">
+          {/* Right Hero Column: Medium-Sized Talk to an Expert Form Card */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <TalkToExpertCard
               services={services}
               defaultService={selectedServiceForForm}
+              onSuccess={onExpertSubmitted}
             />
           </div>
         </div>

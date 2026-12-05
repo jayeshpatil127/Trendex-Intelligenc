@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from '../components/Navbar';
 import { HeroSection } from '../components/HeroSection';
 import { AboutSection } from '../components/AboutSection';
@@ -10,6 +10,7 @@ import { ContactSection } from '../components/ContactSection';
 import { Footer } from '../components/Footer';
 import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
 import { FreeGuideModal } from '../components/FreeGuideModal';
+import { TalkToExpertCard } from '../components/TalkToExpertCard';
 import { Service, MarketNews } from '../types';
 import { getPublicServices, getPublicMarketNews } from '../services/api';
 
@@ -18,6 +19,14 @@ export const LandingPage: React.FC = () => {
   const [marketNews, setMarketNews] = useState<MarketNews[]>([]);
   const [selectedServiceForForm, setSelectedServiceForForm] = useState<string>('Equity Trading Education');
   const [isFreeGuideOpen, setIsFreeGuideOpen] = useState(false);
+  const [isExpertPopupOpen, setIsExpertPopupOpen] = useState(false);
+
+  const hasSubmittedExpertRef = useRef(false);
+  const isFreeGuideOpenRef = useRef(false);
+
+  useEffect(() => {
+    isFreeGuideOpenRef.current = isFreeGuideOpen;
+  }, [isFreeGuideOpen]);
 
   useEffect(() => {
     const fetchInitialData = async () => {
@@ -39,6 +48,29 @@ export const LandingPage: React.FC = () => {
     };
     fetchInitialData();
   }, []);
+
+  // Flash Talk to an Expert medium card 5 seconds after opening the website
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      if (!hasSubmittedExpertRef.current && !isFreeGuideOpenRef.current) {
+        setIsExpertPopupOpen(true);
+      }
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Close popup on Escape key
+  useEffect(() => {
+    if (!isExpertPopupOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsExpertPopupOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExpertPopupOpen]);
 
   const handleSelectService = (title: string) => {
     setSelectedServiceForForm(title);
@@ -66,6 +98,9 @@ export const LandingPage: React.FC = () => {
           services={services}
           onOpenFreeGuide={() => setIsFreeGuideOpen(true)}
           selectedServiceForForm={selectedServiceForForm}
+          onExpertSubmitted={() => {
+            hasSubmittedExpertRef.current = true;
+          }}
         />
 
         <AboutSection />
@@ -96,6 +131,29 @@ export const LandingPage: React.FC = () => {
         isOpen={isFreeGuideOpen}
         onClose={() => setIsFreeGuideOpen(false)}
       />
+
+      {/* 5-Second Timed Talk to an Expert Flash Popup */}
+      {isExpertPopupOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-300"
+          onClick={() => setIsExpertPopupOpen(false)}
+        >
+          <div
+            className="w-full max-w-md animate-in zoom-in-95 duration-300"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <TalkToExpertCard
+              services={services}
+              defaultService={selectedServiceForForm}
+              isModal
+              onClose={() => setIsExpertPopupOpen(false)}
+              onSuccess={() => {
+                hasSubmittedExpertRef.current = true;
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
