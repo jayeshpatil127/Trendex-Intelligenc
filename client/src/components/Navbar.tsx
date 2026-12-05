@@ -32,8 +32,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'How It Works', href: '#how-it-works' },
-    { name: 'Why Us', href: '#why-us' },
-    { name: 'FAQ', href: '#faq' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -53,16 +51,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between">
           {/* Brand Logo & Name */}
           <a href="#home" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-card to-[#1B2E50] border border-brand-gold/40 flex items-center justify-center shadow-glow-gold/20 group-hover:border-brand-gold transition-colors">
-              <span className="font-extrabold text-brand-gold text-lg tracking-wider">T</span>
+            <div className="w-9 h-9 rounded-lg bg-[#14233D] border border-brand-gold/40 flex items-center justify-center group-hover:border-brand-gold transition-colors">
+              <span className="font-extrabold text-brand-gold text-base tracking-wider">T</span>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-lg md:text-xl text-white tracking-tight flex items-center gap-1.5">
+              <span className="font-bold text-base md:text-lg text-white tracking-tight leading-tight">
                 {settings.brandName || 'Trendex Intelligence'}
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               </span>
-              <span className="text-[10px] uppercase tracking-widest text-brand-gold font-medium">
-                Trading Education
+              <span className="text-[10px] uppercase tracking-[0.18em] text-brand-gold/90 font-medium">
+                Market Education
               </span>
             </div>
           </a>

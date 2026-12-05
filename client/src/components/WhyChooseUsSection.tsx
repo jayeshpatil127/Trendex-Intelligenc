@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, FileCheck, Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Layers, FileCheck, Users, ShieldCheck } from 'lucide-react';
 
 export const WhyChooseUsSection: React.FC = () => {
   const features = [
@@ -7,58 +7,55 @@ export const WhyChooseUsSection: React.FC = () => {
       icon: Layers,
       title: 'Structured Learning',
       description:
-        'Modular course curriculum starting from fundamental market architecture to advanced technical price action and derivative mechanics.',
+        'Topics progress logically from market basics to technical structure and risk management.',
     },
     {
       icon: FileCheck,
       title: 'Educational Resources',
       description:
-        'Comprehensive starter handbooks, visual chart pattern guides, risk management checklists, and trade journaling templates.',
+        'Concise starter guides, pre-trade risk checklists, and practical reference material.',
     },
     {
       icon: Users,
       title: 'Expert Interaction',
       description:
-        'Direct consultation sessions to clarify concepts, answer specific queries, and assess individual discipline bottlenecks.',
+        'Direct conversations with educators to clarify concepts and organize your study plan.',
     },
     {
       icon: ShieldCheck,
       title: 'Transparent Communication',
       description:
-        'Zero false promises, zero get-rich-quick schemes. We present market realities, SEBI risk data, and mathematical probability frameworks honestly.',
+        'Clear explanations of market risk and probabilities without exaggerated return claims.',
     },
   ];
 
   return (
-    <section id="why-us" className="py-24 bg-[#0B1220] relative">
+    <section id="why-us" className="py-20 bg-[#0B1220] border-t border-[#1A2B48]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-card border border-brand-border text-brand-gold text-xs font-semibold uppercase tracking-wider mb-3">
-            <span>Our Foundation</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Why Learn With Us
+        <div className="max-w-2xl mx-auto text-center mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
+            Why Choose Us
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Built on Clarity and Transparency
           </h2>
-          <p className="mt-4 text-base text-slate-300">
-            Built on transparency, analytical rigor, and risk-first discipline.
+          <p className="mt-4 text-sm sm:text-base text-slate-300">
+            Designed for learners who value discipline, honest guidance, and solid fundamentals.
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-gradient-to-b from-[#14233D] to-[#0E1A2E] border border-brand-border hover:border-brand-gold/60 transition-all duration-300 hover:-translate-y-1 shadow-lg group"
+                className="p-6 rounded-2xl bg-[#111E36] border border-[#1E3252] hover:border-brand-gold/40 transition-colors"
               >
-                <div className="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-5 group-hover:scale-105 transition-transform">
-                  <Icon className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-5">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-brand-gold transition-colors">
+                <h3 className="text-base font-bold text-white mb-2">
                   {feat.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -68,26 +65,6 @@ export const WhyChooseUsSection: React.FC = () => {
             );
           })}
         </div>
-
-        {/* Educational Commitment Box */}
-        <div className="mt-12 p-6 rounded-2xl bg-[#14233D]/60 border border-brand-border/60 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1">
-            <h4 className="text-base font-bold text-white flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-              <span>Committed to Ethical Financial Education</span>
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-400">
-              We never solicit trading capital or provide advisory tips. Our sole focus is elevating your market competence.
-            </p>
-          </div>
-          <a
-            href="#talk-expert-card"
-            className="px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldLight text-slate-950 font-bold text-xs shrink-0 transition-colors"
-          >
-            Connect With Educator
-          </a>
-        </div>
-
       </div>
     </section>
   );

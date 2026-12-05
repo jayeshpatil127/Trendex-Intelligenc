@@ -20,15 +20,15 @@ export const Footer: React.FC = () => {
           {/* Brand Info (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-card to-[#1B2E50] border border-brand-gold/40 flex items-center justify-center">
-                <span className="font-extrabold text-brand-gold text-lg">T</span>
+              <div className="w-9 h-9 rounded-lg bg-[#14233D] border border-brand-gold/40 flex items-center justify-center">
+                <span className="font-extrabold text-brand-gold text-base">T</span>
               </div>
-              <span className="font-bold text-xl text-white tracking-tight">
+              <span className="font-bold text-lg text-white tracking-tight">
                 {settings.brandName || 'Trendex Intelligence'}
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-              Dedicated to promoting structured financial literacy, disciplined risk management, and conceptual mastery in Indian capital markets.
+              Independent financial literacy and market education focused on structured analysis and capital risk awareness.
             </p>
             <div className="text-xs text-slate-500">
               © {new Date().getFullYear()} {settings.brandName || 'Trendex Intelligence'}. All rights reserved.

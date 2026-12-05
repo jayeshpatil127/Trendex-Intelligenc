@@ -1,92 +1,72 @@
 import React from 'react';
-import { Target, Compass, BookOpenCheck, ShieldAlert, Award, Layers } from 'lucide-react';
+import { Target, Compass, BookOpenCheck, ShieldAlert } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   const pillars = [
     {
       icon: Target,
-      title: 'Structured Curriculum',
+      title: 'Clear Foundations',
       description:
-        'Step-by-step modular progression covering market basics, technical analysis, chart structures, risk mitigation, and trader psychology.',
-      accent: 'border-blue-500/30 text-blue-400 bg-blue-500/10',
+        'Learn how exchanges, order books, price trends, and company fundamentals work without confusing market jargon.',
     },
     {
       icon: Compass,
-      title: 'Rule-Based Discipline',
+      title: 'Risk Before Reward',
       description:
-        'We train learners to prioritize mathematical risk-to-reward ratios and capital preservation rather than emotional speculation or herd mentality.',
-      accent: 'border-brand-gold/30 text-brand-gold bg-brand-gold/10',
+        'Build habits around position sizing, stop-loss discipline, and capital preservation before making any market decision.',
     },
     {
       icon: BookOpenCheck,
-      title: 'Practical Case Studies',
+      title: 'Practical Context',
       description:
-        'Study historical market trends, real chart formations, support/resistance breaks, and order flow dynamics to gain practical market fluency.',
-      accent: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+        'Connect core concepts to real market cycles, quarterly earnings, and macroeconomic policy announcements.',
     },
   ];
 
   return (
-    <section id="about" className="py-20 bg-[#0E1729] relative border-t border-brand-border/60">
+    <section id="about" className="py-20 bg-[#0E1729] border-t border-[#1A2B48]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-card border border-brand-border text-brand-gold text-xs font-semibold uppercase tracking-wider mb-3">
-            <Layers className="w-3.5 h-3.5 text-brand-gold" />
-            <span>About Our Platform</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Demystifying Financial Markets Through Rigorous Education
+        <div className="max-w-2xl mx-auto text-center mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
+            Our Approach
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Practical Market Education, Without the Noise
           </h2>
-          <p className="mt-4 text-base text-slate-300 leading-relaxed">
-            We are dedicated to fostering authentic financial literacy. Unlike speculative advisory channels, our mission is to equip aspiring market participants with fundamental frameworks, risk control techniques, and analytical thinking.
+          <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+            We focus on financial literacy, analytical thinking, and structured risk management—never shortcuts or speculative tips.
           </p>
         </div>
 
-        {/* 3 Core Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className="group p-8 rounded-2xl bg-brand-card/90 border border-brand-border hover:border-brand-gold/50 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-glow-gold/10 flex flex-col justify-between"
+                className="p-7 rounded-2xl bg-[#12203A] border border-[#1E3252] hover:border-brand-gold/40 transition-colors"
               >
-                <div>
-                  <div className={`w-14 h-14 rounded-xl border ${pillar.accent} flex items-center justify-center mb-6 group-hover:scale-105 transition-transform`}>
-                    <Icon className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-brand-gold transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    {pillar.description}
-                  </p>
+                <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-5">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <div className="mt-6 pt-4 border-t border-brand-border/50 flex items-center text-xs font-semibold text-brand-gold group-hover:translate-x-1 transition-transform">
-                  <span>Educational Principle #{idx + 1}</span>
-                </div>
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  {pillar.description}
+                </p>
               </div>
             );
           })}
         </div>
 
-        {/* Integrity Notice Banner */}
-        <div className="mt-14 p-6 rounded-2xl bg-gradient-to-r from-blue-950/40 via-brand-card to-blue-950/40 border border-blue-500/30 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-          <div className="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shrink-0">
-            <ShieldAlert className="w-6 h-6" />
-          </div>
-          <div className="flex-1">
-            <h4 className="text-base font-bold text-white">
-              Strictly Educational & Research Focused
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-              We do not provide stock tips, guaranteed returns, or portfolio management services. All curriculum materials are developed strictly for learning, analytical competency, and research.
-            </p>
-          </div>
+        <div className="mt-10 p-5 rounded-xl bg-[#0B1220]/70 border border-[#1E3252] flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+          <ShieldAlert className="w-5 h-5 text-blue-400 shrink-0" />
+          <p className="text-xs sm:text-sm text-slate-300">
+            <span className="font-semibold text-white">Educational Purpose Only:</span>{' '}
+            We do not provide stock tips, portfolio management, or guaranteed return programs.
+          </p>
         </div>
-
       </div>
     </section>
   );
