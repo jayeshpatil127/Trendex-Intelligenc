@@ -42,7 +42,7 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
 
   return (
     <>
-      <div className="w-full bg-[#061326] border-b border-[#183054] text-white relative z-50">
+      <div className="w-full bg-[#050507] border-b border-[#1D1D24] text-white relative z-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
           {/* Left LIVE + MARKET NEWS Badge */}
           <div className="flex items-center gap-2.5 shrink-0">
@@ -53,7 +53,7 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
             <span className="hidden sm:inline text-[11px] font-extrabold tracking-wider uppercase text-slate-100 whitespace-nowrap">
               MARKET NEWS
             </span>
-            <span className="h-4 w-px bg-[#1E3A63] ml-0.5" aria-hidden="true" />
+            <span className="h-4 w-px bg-[#262630] ml-0.5" aria-hidden="true" />
           </div>
 
           {/* Center Scrolling Ticker */}
@@ -82,18 +82,18 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
                   <span className="font-medium group-hover:underline underline-offset-4">
                     {item.title}
                   </span>
-                  <span className="h-3.5 w-px bg-[#1E3A63] ml-3" aria-hidden="true" />
+                  <span className="h-3.5 w-px bg-[#262630] ml-3" aria-hidden="true" />
                 </button>
               ))}
             </div>
 
             {/* Edge fade masks */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#061326] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#061326] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#050507] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#050507] to-transparent" />
           </div>
 
           {/* Right Controls: Pause/Play + View all */}
-          <div className="flex items-center gap-3 shrink-0 pl-1 bg-[#061326]">
+          <div className="flex items-center gap-3 shrink-0 pl-1 bg-[#050507]">
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
@@ -123,8 +123,8 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
       {/* View All Market News Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl rounded-2xl bg-[#14233D] border border-brand-border p-6 sm:p-7 shadow-2xl text-left max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between pb-4 border-b border-brand-border mb-4 shrink-0">
+          <div className="relative w-full max-w-2xl rounded-2xl bg-[#0D0D11] border border-[#262630] p-6 sm:p-7 shadow-2xl text-left max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between pb-4 border-b border-[#22222B] mb-4 shrink-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold">
                   <Newspaper className="w-5 h-5" />
@@ -161,8 +161,8 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
                     key={item._id}
                     className={`p-4 rounded-xl border transition-colors ${
                       isHighlighted
-                        ? 'bg-[#0B1220] border-brand-gold/70 shadow-glow-gold/10'
-                        : 'bg-[#0B1220]/70 border-brand-border hover:border-brand-border/90'
+                        ? 'bg-black border-brand-gold/70 shadow-glow-gold/10'
+                        : 'bg-black/70 border-[#22222B] hover:border-[#343440]'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -210,7 +210,7 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
               })}
             </div>
 
-            <div className="pt-4 mt-4 border-t border-brand-border flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+            <div className="pt-4 mt-4 border-t border-[#22222B] flex items-center justify-between text-[11px] text-slate-400 shrink-0">
               <span>Strictly for market literacy & educational awareness.</span>
               <button
                 type="button"

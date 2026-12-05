@@ -20,7 +20,7 @@ export const FloatingWhatsApp: React.FC = () => {
       >
         <MessageCircle className="w-6 h-6" />
 
-        <span className="hidden md:block absolute right-16 px-3 py-1.5 rounded-lg bg-[#111E36] text-white text-xs font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity border border-[#233554] shadow-lg">
+        <span className="hidden md:block absolute right-16 px-3 py-1.5 rounded-lg bg-[#0D0D11] text-white text-xs font-medium whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity border border-[#262630] shadow-lg">
           WhatsApp Us
         </span>
       </a>

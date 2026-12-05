@@ -47,7 +47,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   };
 
   return (
-    <section id="services" className="py-20 bg-[#0B1220] border-t border-[#1A2B48]">
+    <section id="services" className="py-20 bg-black border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -68,10 +68,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             return (
               <div
                 key={service._id}
-                className={`rounded-2xl bg-[#111E36] border ${
+                className={`rounded-2xl bg-[#0C0C10] border ${
                   service.isHighRisk
                     ? 'border-amber-500/45 hover:border-amber-400'
-                    : 'border-[#1E3252] hover:border-brand-gold/50'
+                    : 'border-[#22222B] hover:border-brand-gold/50'
                 } p-6 flex flex-col justify-between transition-colors`}
               >
                 <div>
@@ -125,7 +125,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-[#1E3252] flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#22222B] flex items-center justify-between gap-3">
                   <button
                     onClick={() => setActiveModalService(service)}
                     className="text-xs font-medium text-slate-300 hover:text-white transition-colors"
@@ -150,7 +150,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       {/* Service Details Modal */}
       {activeModalService && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-xl rounded-2xl bg-[#14233D] border border-[#233554] p-6 sm:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-xl rounded-2xl bg-[#0D0D11] border border-[#262630] p-6 sm:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <span className="text-xs font-semibold text-brand-gold uppercase tracking-wider">
@@ -190,7 +190,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </h4>
                 <div className="space-y-2">
                   {activeModalService.features.map((f, i) => (
-                    <div key={i} className="flex items-center gap-2.5 text-sm text-slate-200 bg-[#0B1220]/70 p-2.5 rounded-lg border border-[#1E3252]">
+                    <div key={i} className="flex items-center gap-2.5 text-sm text-slate-200 bg-black/70 p-2.5 rounded-lg border border-[#22222B]">
                       <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span>{f}</span>
                     </div>
@@ -199,7 +199,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#1E3252]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#22222B]">
               <button
                 onClick={() => setActiveModalService(null)}
                 className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"

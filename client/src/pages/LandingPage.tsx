@@ -52,7 +52,7 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-slate-100 flex flex-col selection:bg-brand-gold/30 selection:text-white">
+    <div className="min-h-screen bg-black text-slate-100 flex flex-col selection:bg-brand-gold/30 selection:text-white">
       {/* Sticky Responsive Navbar + Top Market News Bar */}
       <Navbar
         onOpenFreeGuide={() => setIsFreeGuideOpen(true)}

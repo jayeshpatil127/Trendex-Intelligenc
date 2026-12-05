@@ -24,7 +24,7 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-[#0E1729] border-t border-[#1A2B48]">
+    <section id="about" className="py-20 bg-[#050507] border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -44,7 +44,7 @@ export const AboutSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="p-7 rounded-2xl bg-[#12203A] border border-[#1E3252] hover:border-brand-gold/40 transition-colors"
+                className="p-7 rounded-2xl bg-[#0D0D11] border border-[#22222B] hover:border-brand-gold/40 transition-colors"
               >
                 <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-5">
                   <Icon className="w-5 h-5" />
@@ -60,7 +60,7 @@ export const AboutSection: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-10 p-5 rounded-xl bg-[#0B1220]/70 border border-[#1E3252] flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <div className="mt-10 p-5 rounded-xl bg-black border border-[#22222B] flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
           <ShieldAlert className="w-5 h-5 text-blue-400 shrink-0" />
           <p className="text-xs sm:text-sm text-slate-300">
             <span className="font-semibold text-white">Educational Purpose Only:</span>{' '}

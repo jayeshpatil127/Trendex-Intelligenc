@@ -52,7 +52,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-2xl bg-gradient-to-b from-[#14233D] to-[#0E1A2E] border border-brand-gold/40 p-6 sm:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg rounded-2xl bg-[#0D0D11] border border-brand-gold/40 p-6 sm:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto">
         
         {/* Close Button */}
         <button
@@ -84,7 +84,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
         </p>
 
         {/* What's Inside */}
-        <div className="p-4 rounded-xl bg-[#0B1220]/70 border border-brand-border/60 mb-6 space-y-2">
+        <div className="p-4 rounded-xl bg-black/70 border border-[#22222B] mb-6 space-y-2">
           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
             Inside This Guide:
           </h4>
@@ -136,7 +136,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Priyanshu Gupta"
-                className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white text-xs sm:text-sm focus:border-brand-gold focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg bg-black border border-[#262630] text-white text-xs sm:text-sm focus:border-brand-gold focus:outline-none"
               />
             </div>
 
@@ -145,7 +145,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
                 WhatsApp Number (for receiving PDF)
               </label>
               <div className="flex">
-                <span className="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-brand-border bg-[#0B1220] text-slate-400 text-xs">
+                <span className="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-[#262630] bg-black text-slate-400 text-xs">
                   +91
                 </span>
                 <input
@@ -155,7 +155,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value.replace(/\D/g, ''))}
                   placeholder="10-digit number"
-                  className="w-full px-3 py-2 rounded-r-lg bg-[#0B1220] border border-brand-border text-white text-xs sm:text-sm focus:border-brand-gold focus:outline-none"
+                  className="w-full px-3 py-2 rounded-r-lg bg-black border border-[#262630] text-white text-xs sm:text-sm focus:border-brand-gold focus:outline-none"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
         )}
 
         {/* Alternative: Google Form CTA */}
-        <div className="pt-4 border-t border-brand-border/60 text-center">
+        <div className="pt-4 border-t border-[#22222B] text-center">
           <p className="text-xs text-slate-400 mb-2.5">
             Prefer using Google Forms directly?
           </p>
@@ -186,7 +186,7 @@ export const FreeGuideModal: React.FC<FreeGuideModalProps> = ({ isOpen, onClose 
             href={settings.googleFormUrl || 'https://docs.google.com/forms'}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-card hover:bg-brand-cardHover border border-blue-500/30 text-blue-300 text-xs font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#14141A] hover:bg-[#1C1C24] border border-blue-500/30 text-blue-300 text-xs font-semibold transition-colors"
           >
             <FileText className="w-4 h-4 text-blue-400" />
             <span>Open in Google Form (New Tab)</span>

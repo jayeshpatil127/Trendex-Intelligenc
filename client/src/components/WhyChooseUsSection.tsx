@@ -30,7 +30,7 @@ export const WhyChooseUsSection: React.FC = () => {
   ];
 
   return (
-    <section id="why-us" className="py-20 bg-[#0B1220] border-t border-[#1A2B48]">
+    <section id="why-us" className="py-20 bg-black border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -50,7 +50,7 @@ export const WhyChooseUsSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#111E36] border border-[#1E3252] hover:border-brand-gold/40 transition-colors"
+                className="p-6 rounded-2xl bg-[#0C0C10] border border-[#22222B] hover:border-brand-gold/40 transition-colors"
               >
                 <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-5">
                   <Icon className="w-5 h-5" />

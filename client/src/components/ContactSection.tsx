@@ -35,7 +35,7 @@ export const ContactSection: React.FC = () => {
   ].filter((s) => Boolean(s.url));
 
   return (
-    <section id="contact" className="py-20 bg-[#0B1220] border-t border-[#1A2B48]">
+    <section id="contact" className="py-20 bg-black border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -51,7 +51,7 @@ export const ContactSection: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
           {/* WhatsApp */}
-          <div className="p-6 rounded-2xl bg-[#111E36] border border-[#1E3252] hover:border-emerald-500/40 transition-colors flex flex-col justify-between">
+          <div className="p-6 rounded-2xl bg-[#0C0C10] border border-[#22222B] hover:border-emerald-500/40 transition-colors flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mb-4">
                 <MessageCircle className="w-5 h-5" />
@@ -64,7 +64,7 @@ export const ContactSection: React.FC = () => {
                 +{settings.whatsappNumber || '91 9876543210'}
               </div>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#1E3252]">
+            <div className="pt-4 mt-4 border-t border-[#22222B]">
               <a
                 href={getWhatsAppLink('Hello! I would like to enquire about your trading education programs.')}
                 target="_blank"
@@ -78,7 +78,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Email */}
-          <div className="p-6 rounded-2xl bg-[#111E36] border border-[#1E3252] hover:border-brand-gold/40 transition-colors flex flex-col justify-between">
+          <div className="p-6 rounded-2xl bg-[#0C0C10] border border-[#22222B] hover:border-brand-gold/40 transition-colors flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold mb-4">
                 <Mail className="w-5 h-5" />
@@ -91,7 +91,7 @@ export const ContactSection: React.FC = () => {
                 {settings.email || 'support@trendexintelligence.com'}
               </div>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#1E3252]">
+            <div className="pt-4 mt-4 border-t border-[#22222B]">
               <a
                 href={`mailto:${settings.email || 'support@trendexintelligence.com'}`}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-brand-gold hover:text-brand-goldLight"
@@ -103,7 +103,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Location */}
-          <div className="p-6 rounded-2xl bg-[#111E36] border border-[#1E3252] hover:border-blue-500/40 transition-colors flex flex-col justify-between">
+          <div className="p-6 rounded-2xl bg-[#0C0C10] border border-[#22222B] hover:border-blue-500/40 transition-colors flex flex-col justify-between">
             <div>
               <div className="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center text-blue-400 mb-4">
                 <MapPin className="w-5 h-5" />
@@ -116,7 +116,7 @@ export const ContactSection: React.FC = () => {
                 {settings.address || 'Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051'}
               </div>
             </div>
-            <div className="pt-4 mt-4 border-t border-[#1E3252]">
+            <div className="pt-4 mt-4 border-t border-[#22222B]">
               <span className="text-xs text-slate-400">
                 Visits by prior appointment
               </span>
@@ -126,7 +126,7 @@ export const ContactSection: React.FC = () => {
 
         {/* Social Links Bar */}
         {socialLinks.length > 0 && (
-          <div className="p-5 rounded-xl bg-[#111E36]/70 border border-[#1E3252] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="p-5 rounded-xl bg-[#0C0C10] border border-[#22222B] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">
               <h4 className="text-sm font-semibold text-white">Follow Our Channels</h4>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -142,7 +142,7 @@ export const ContactSection: React.FC = () => {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0B1220] border border-[#233554] text-slate-300 text-xs font-medium transition-colors ${s.color}`}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-black border border-[#262630] text-slate-300 text-xs font-medium transition-colors ${s.color}`}
                   >
                     <Icon className="w-4 h-4" />
                     <span>{s.name}</span>

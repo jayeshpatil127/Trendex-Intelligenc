@@ -32,7 +32,7 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 bg-[#0E1729] border-t border-[#1A2B48]">
+    <section id="faq" className="py-20 bg-[#050507] border-t border-[#1A1A22]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -52,7 +52,7 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="rounded-xl bg-[#12203A] border border-[#1E3252] overflow-hidden transition-colors hover:border-brand-gold/40"
+                className="rounded-xl bg-[#0D0D11] border border-[#22222B] overflow-hidden transition-colors hover:border-brand-gold/40"
               >
                 <button
                   onClick={() => toggleAccordion(idx)}
@@ -66,7 +66,7 @@ export const FAQSection: React.FC = () => {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-[#1E3252] pt-4">
+                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-[#22222B] pt-4">
                     {faq.a}
                   </div>
                 )}

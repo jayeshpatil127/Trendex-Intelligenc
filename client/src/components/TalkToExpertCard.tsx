@@ -93,7 +93,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
   return (
     <div
       id="talk-expert-card"
-      className="relative rounded-2xl bg-[#111E36] border border-[#223659] shadow-2xl p-6 sm:p-7"
+      className="relative rounded-2xl bg-[#0C0C10] border border-[#262630] shadow-2xl p-6 sm:p-7"
     >
       <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-brand-gold/80 to-transparent" />
 
@@ -150,7 +150,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Enter your full name"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-[#0B1220] border border-[#233554] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
+                className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
               />
             </div>
           </div>
@@ -160,7 +160,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
               WhatsApp Number <span className="text-brand-gold">*</span>
             </label>
             <div className="relative flex">
-              <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-[#233554] bg-[#0B1220] text-slate-400 text-xs font-medium">
+              <span className="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-[#262630] bg-black text-slate-400 text-xs font-medium">
                 +91
               </span>
               <input
@@ -170,7 +170,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value.replace(/\D/g, ''))}
                 placeholder="10-digit WhatsApp number"
-                className="w-full pl-3 pr-3 py-2.5 rounded-r-lg bg-[#0B1220] border border-[#233554] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
+                className="w-full pl-3 pr-3 py-2.5 rounded-r-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors"
               />
             </div>
           </div>
@@ -183,11 +183,11 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
               <select
                 value={interestedService}
                 onChange={(e) => setInterestedService(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-lg bg-[#0B1220] border border-[#233554] text-white text-sm focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
+                className="w-full px-3 py-2.5 rounded-lg bg-black border border-[#262630] text-white text-sm focus:outline-none focus:border-brand-gold transition-colors appearance-none cursor-pointer"
               >
                 {services && services.length > 0 ? (
                   services.map((svc) => (
-                    <option key={svc.title} value={svc.title} className="bg-[#0B1220] text-white">
+                    <option key={svc.title} value={svc.title} className="bg-black text-white">
                       {svc.title}
                     </option>
                   ))
@@ -223,7 +223,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Which topic or concept would you like guidance on?"
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#0B1220] border border-[#233554] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors resize-none"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-black border border-[#262630] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-gold transition-colors resize-none"
               />
             </div>
           </div>
@@ -234,7 +234,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
               id="expert-consent"
               checked={agreeConsent}
               onChange={(e) => setAgreeConsent(e.target.checked)}
-              className="mt-0.5 h-3.5 w-3.5 rounded border-[#233554] bg-[#0B1220] text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"
+              className="mt-0.5 h-3.5 w-3.5 rounded border-[#262630] bg-black text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 cursor-pointer"
             />
             <label htmlFor="expert-consent" className="text-[11px] text-slate-400 leading-tight cursor-pointer">
               I consent to receive educational guidance on WhatsApp. Your contact details remain confidential.
@@ -261,7 +261,7 @@ export const TalkToExpertCard: React.FC<TalkToExpertCardProps> = ({
         </form>
       )}
 
-      <div className="mt-4 pt-3 border-t border-[#1E3252] flex items-center justify-center gap-2 text-[11px] text-slate-400">
+      <div className="mt-4 pt-3 border-t border-[#1E1E26] flex items-center justify-center gap-2 text-[11px] text-slate-400">
         <Shield className="w-3.5 h-3.5 text-brand-gold" />
         <span>Strictly educational guidance. No tips or spam.</span>
       </div>

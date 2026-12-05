@@ -25,10 +25,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section id="home" className="relative pt-36 pb-20 lg:pt-44 lg:pb-24 overflow-hidden bg-[#0B1220]">
+    <section id="home" className="relative pt-36 pb-20 lg:pt-44 lg:pb-24 overflow-hidden bg-black">
       {/* Subtle ambient depth */}
-      <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/3 right-0 w-[380px] h-[380px] bg-brand-gold/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] bg-brand-gold/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[380px] h-[380px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -61,7 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button
                 onClick={scrollToExpertForm}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#14233D] hover:bg-[#1B2E50] border border-[#263C63] text-white font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#111116] hover:bg-[#191920] border border-[#262630] text-white font-semibold text-sm transition-colors"
               >
                 <MessageSquare className="w-4 h-4 text-emerald-400" />
                 <span>Talk to an Expert</span>
@@ -71,7 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 href={settings.googleFormUrl || 'https://docs.google.com/forms'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl border border-[#233554] hover:border-brand-gold/50 text-slate-200 hover:text-white font-medium text-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl border border-[#262630] hover:border-brand-gold/50 text-slate-200 hover:text-white font-medium text-sm transition-colors"
               >
                 <FileText className="w-4 h-4 text-blue-400" />
                 <span>Google Form</span>
@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Clean Trust Highlights */}
-            <div className="pt-6 border-t border-[#1C2D4A] grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="pt-6 border-t border-[#1D1D24] grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Concept-First Learning</span>
@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Minimal Educational Focus Strip */}
-            <div className="hidden sm:grid grid-cols-3 gap-4 p-4 rounded-xl bg-[#101C33]/90 border border-[#1E3252]">
+            <div className="hidden sm:grid grid-cols-3 gap-4 p-4 rounded-xl bg-[#0B0B0F] border border-[#22222B]">
               <div>
                 <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
                   Core Tracks
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   Equities, F&amp;O, IPOs &amp; SIPs
                 </div>
               </div>
-              <div className="border-l border-[#1E3252] pl-4">
+              <div className="border-l border-[#22222B] pl-4">
                 <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
                   Methodology
                 </div>
@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   Structure &amp; Position Sizing
                 </div>
               </div>
-              <div className="border-l border-[#1E3252] pl-4">
+              <div className="border-l border-[#22222B] pl-4">
                 <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
                   Guidance
                 </div>

@@ -11,16 +11,16 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#080D18] text-slate-400 border-t border-brand-border/80 pt-16 pb-12">
+    <footer className="bg-black text-slate-400 border-t border-[#1A1A22] pt-16 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-brand-border/60">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#1D1D24]">
           
           {/* Brand Info (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#14233D] border border-brand-gold/40 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#111116] border border-brand-gold/40 flex items-center justify-center">
                 <span className="font-extrabold text-brand-gold text-base">T</span>
               </div>
               <span className="font-bold text-lg text-white tracking-tight">
@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
 
         {/* Regulatory Risk Notice Banner */}
         <div className="pt-8 text-xs text-slate-400 space-y-3 leading-relaxed">
-          <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#101A2E] border border-amber-500/30 text-slate-300">
+          <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#0B0B0F] border border-amber-500/30 text-slate-300">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
               <strong className="text-amber-300 block mb-1">
@@ -142,8 +142,8 @@ export const Footer: React.FC = () => {
       {/* Legal Modals */}
       {activeLegalModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-2xl rounded-2xl bg-[#14233D] border border-brand-border p-6 sm:p-8 shadow-2xl text-left max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-brand-border">
+          <div className="relative w-full max-w-2xl rounded-2xl bg-[#0D0D11] border border-[#262630] p-6 sm:p-8 shadow-2xl text-left max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-[#22222B]">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 {activeLegalModal === 'risk' && <ShieldAlert className="w-5 h-5 text-amber-400" />}
                 {activeLegalModal === 'privacy' && <Lock className="w-5 h-5 text-blue-400" />}
@@ -209,7 +209,7 @@ export const Footer: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-4 border-t border-brand-border flex justify-end">
+            <div className="pt-4 border-t border-[#22222B] flex justify-end">
               <button
                 onClick={() => setActiveLegalModal(null)}
                 className="px-4 py-2 rounded-xl bg-brand-gold text-slate-950 font-bold text-xs"

@@ -30,7 +30,7 @@ export const HowItWorksSection: React.FC = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 bg-[#0E1729] border-t border-[#1A2B48]">
+    <section id="how-it-works" className="py-20 bg-[#050507] border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
@@ -50,7 +50,7 @@ export const HowItWorksSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-[#12203A] border border-[#1E3252] p-6 hover:border-brand-gold/40 transition-colors"
+                className="rounded-2xl bg-[#0D0D11] border border-[#22222B] p-6 hover:border-brand-gold/40 transition-colors"
               >
                 <div className="flex items-center justify-between mb-5">
                   <div className="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/25 flex items-center justify-center text-brand-gold">
