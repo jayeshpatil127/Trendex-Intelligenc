@@ -9,6 +9,7 @@ import authRoutes from './routes/authRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
 import serviceRoutes from './routes/serviceRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import marketNewsRoutes from './routes/marketNewsRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 dotenv.config();
@@ -95,6 +96,7 @@ app.use('/api/admin', authRoutes);
 app.use('/api', leadRoutes);
 app.use('/api', serviceRoutes);
 app.use('/api', settingsRoutes);
+app.use('/api', marketNewsRoutes);
 
 // Centralized Error Handling
 app.use(errorHandler);

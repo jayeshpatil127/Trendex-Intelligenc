@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Lead, Service, WebsiteSettings, LeadStats, AdminUser } from '../types';
+import { Lead, Service, WebsiteSettings, LeadStats, AdminUser, MarketNews } from '../types';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '/api',
@@ -36,6 +36,11 @@ api.interceptors.response.use(
 );
 
 // Public APIs
+export const getPublicMarketNews = async (): Promise<MarketNews[]> => {
+  const { data } = await api.get('/market-news');
+  return data.news;
+};
+
 export const getPublicSettings = async (): Promise<WebsiteSettings> => {
   const { data } = await api.get('/settings');
   return data.settings;
@@ -156,6 +161,34 @@ export const updateSettingsAdminApi = async (
   payload: Partial<WebsiteSettings>
 ): Promise<{ success: boolean; settings: WebsiteSettings; message: string }> => {
   const { data } = await api.put('/admin/settings', payload);
+  return data;
+};
+
+// Admin Market News APIs
+export const getAllMarketNewsAdminApi = async (): Promise<MarketNews[]> => {
+  const { data } = await api.get('/admin/market-news');
+  return data.news;
+};
+
+export const createMarketNewsApi = async (
+  payload: Partial<MarketNews>
+): Promise<{ success: boolean; newsItem: MarketNews; message: string }> => {
+  const { data } = await api.post('/admin/market-news', payload);
+  return data;
+};
+
+export const updateMarketNewsApi = async (
+  id: string,
+  payload: Partial<MarketNews>
+): Promise<{ success: boolean; newsItem: MarketNews; message: string }> => {
+  const { data } = await api.put(`/admin/market-news/${id}`, payload);
+  return data;
+};
+
+export const deleteMarketNewsApi = async (
+  id: string
+): Promise<{ success: boolean; message: string }> => {
+  const { data } = await api.delete(`/admin/market-news/${id}`);
   return data;
 };
 

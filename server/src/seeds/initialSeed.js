@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { Admin } from '../models/Admin.js';
 import { Service } from '../models/Service.js';
 import { WebsiteSettings } from '../models/WebsiteSettings.js';
+import { MarketNews } from '../models/MarketNews.js';
 
 export const seedInitialData = async () => {
   try {
@@ -150,6 +151,52 @@ export const seedInitialData = async () => {
 
       await Service.insertMany(initialServices);
       console.log('[Seed] 6 Initial trading educational services seeded');
+    }
+
+    // 4. Seed Default Market News if empty
+    const newsCount = await MarketNews.countDocuments();
+    if (newsCount === 0) {
+      const initialNews = [
+        {
+          title: 'RBI Monetary Policy Outlook: Understanding Repo Rate Decisions & Bond Yield Sensitivity',
+          tag: 'UPDATE',
+          summary:
+            'Learn how central bank repo rate expectations influence banking margins, borrowing costs, and equity market sector rotation.',
+          link: '',
+          isActive: true,
+          order: 1,
+        },
+        {
+          title: 'SEBI Derivatives Framework: Why Position Sizing & Stop-Loss Discipline Matter in F&O',
+          tag: 'POLICY',
+          summary:
+            'A breakdown of SEBI risk disclosures for retail derivatives traders, highlighting margin requirements and capital preservation rules.',
+          link: '',
+          isActive: true,
+          order: 2,
+        },
+        {
+          title: 'Primary Market Watch: How to Read DRHP Financials & Peer Valuations Before IPOs',
+          tag: 'IPO',
+          summary:
+            'Educational checklist covering revenue consistency, debt-to-equity ratios, and institutional anchor book participation.',
+          link: '',
+          isActive: true,
+          order: 3,
+        },
+        {
+          title: 'Global Semiconductor & Index Flows: Key Takeaways on Volatility & Hedging Concepts',
+          tag: 'GLOBAL',
+          summary:
+            'Understanding how global macro data, currency movements, and index volatility affect domestic cash and derivatives markets.',
+          link: '',
+          isActive: true,
+          order: 4,
+        },
+      ];
+
+      await MarketNews.insertMany(initialNews);
+      console.log('[Seed] Initial market news headlines seeded');
     }
   } catch (err) {
     console.error('[Seed Error]:', err.message);

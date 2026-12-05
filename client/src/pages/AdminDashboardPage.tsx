@@ -25,6 +25,7 @@ import {
   ExternalLink,
   ChevronRight,
   Filter,
+  Newspaper,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
@@ -40,8 +41,12 @@ import {
   updateSettingsAdminApi,
   changeAdminPasswordApi,
   exportLeadsCsvUrl,
+  getAllMarketNewsAdminApi,
+  createMarketNewsApi,
+  updateMarketNewsApi,
+  deleteMarketNewsApi,
 } from '../services/api';
-import { Lead, Service, LeadStats, WebsiteSettings } from '../types';
+import { Lead, Service, LeadStats, WebsiteSettings, MarketNews } from '../types';
 
 export const AdminDashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -49,7 +54,7 @@ export const AdminDashboardPage: React.FC = () => {
   const { settings, refreshSettings } = useSettings();
 
   // Active Tab
-  const [activeTab, setActiveTab] = useState<'overview' | 'leads' | 'services' | 'settings' | 'security'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'leads' | 'services' | 'news' | 'settings' | 'security'>('overview');
 
   // Leads State
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -73,6 +78,12 @@ export const AdminDashboardPage: React.FC = () => {
   const [servicesLoading, setServicesLoading] = useState(false);
   const [editingService, setEditingService] = useState<Partial<Service> | null>(null);
   const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
+
+  // Market News State
+  const [marketNews, setMarketNews] = useState<MarketNews[]>([]);
+  const [newsLoading, setNewsLoading] = useState(false);
+  const [editingNews, setEditingNews] = useState<Partial<MarketNews> | null>(null);
+  const [isNewsModalOpen, setIsNewsModalOpen] = useState(false);
 
   // Settings State Form
   const [settingsForm, setSettingsForm] = useState<WebsiteSettings>(settings);
@@ -133,10 +144,26 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
+  // Fetch Market News
+  const fetchMarketNews = async () => {
+    setNewsLoading(true);
+    try {
+      const data = await getAllMarketNewsAdminApi();
+      if (data) {
+        setMarketNews(data);
+      }
+    } catch (err) {
+      console.error('Failed to load admin market news:', err);
+    } finally {
+      setNewsLoading(false);
+    }
+  };
+
   // Load initial data
   useEffect(() => {
     fetchLeadsAndStats();
     fetchServices();
+    fetchMarketNews();
   }, [leadStatusFilter]);
 
   // Search debounce handler
@@ -261,6 +288,60 @@ export const AdminDashboardPage: React.FC = () => {
       }
     } catch (err) {
       alert('Failed to delete service');
+    }
+  };
+
+  // Save / Create Market News
+  const handleSaveNews = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingNews?.title || !editingNews.title.trim()) {
+      alert('Headline title is required');
+      return;
+    }
+
+    try {
+      if (editingNews._id) {
+        const res = await updateMarketNewsApi(editingNews._id, editingNews);
+        if (res.success) {
+          setIsNewsModalOpen(false);
+          fetchMarketNews();
+        }
+      } else {
+        const res = await createMarketNewsApi(editingNews);
+        if (res.success) {
+          setIsNewsModalOpen(false);
+          fetchMarketNews();
+        }
+      }
+    } catch (err) {
+      alert('Failed to save market news');
+    }
+  };
+
+  // Toggle Market News Active status
+  const handleToggleNewsActive = async (item: MarketNews) => {
+    try {
+      const res = await updateMarketNewsApi(item._id, { isActive: !item.isActive });
+      if (res.success) {
+        setMarketNews((prev) =>
+          prev.map((n) => (n._id === item._id ? { ...n, isActive: !item.isActive } : n))
+        );
+      }
+    } catch (err) {
+      alert('Failed to update market news visibility');
+    }
+  };
+
+  // Delete Market News
+  const handleDeleteNews = async (newsId: string) => {
+    if (!window.confirm('Delete this market news headline permanently?')) return;
+    try {
+      const res = await deleteMarketNewsApi(newsId);
+      if (res.success) {
+        fetchMarketNews();
+      }
+    } catch (err) {
+      alert('Failed to delete market news');
     }
   };
 
@@ -424,6 +505,21 @@ export const AdminDashboardPage: React.FC = () => {
           >
             <Layers className="w-4 h-4" />
             <span>Service Management</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('news')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
+              activeTab === 'news'
+                ? 'bg-brand-gold text-slate-950 shadow-glow-gold/20'
+                : 'bg-brand-card/70 text-slate-300 hover:text-white hover:bg-brand-card'
+            }`}
+          >
+            <Newspaper className="w-4 h-4" />
+            <span>Market News</span>
+            <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+              {marketNews.filter((n) => n.isActive).length}
+            </span>
           </button>
 
           <button
@@ -872,6 +968,136 @@ export const AdminDashboardPage: React.FC = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3B: MARKET NEWS MANAGEMENT */}
+        {activeTab === 'news' && (
+          <div className="space-y-6 animate-in fade-in duration-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-bold text-white">Top Bar Market News</h3>
+                <p className="text-xs text-slate-400">
+                  Add, edit, reorder, or toggle headlines displayed in the live Market News ticker at the top of the public website.
+                </p>
+              </div>
+              <button
+                onClick={() => {
+                  setEditingNews({
+                    title: '',
+                    tag: 'UPDATE',
+                    summary: '',
+                    link: '',
+                    isActive: true,
+                    order: marketNews.length + 1,
+                  });
+                  setIsNewsModalOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldLight text-slate-950 font-bold text-xs shadow-glow-gold/20 self-start sm:self-auto"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Market News</span>
+              </button>
+            </div>
+
+            <div className="rounded-2xl bg-brand-card border border-brand-border overflow-hidden shadow-xl">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead className="bg-[#0B1220]/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-brand-border">
+                    <tr>
+                      <th className="px-5 py-3.5 font-bold">Order</th>
+                      <th className="px-5 py-3.5 font-bold">Tag</th>
+                      <th className="px-5 py-3.5 font-bold">Headline & Summary</th>
+                      <th className="px-5 py-3.5 font-bold">Visibility</th>
+                      <th className="px-5 py-3.5 font-bold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border/60">
+                    {marketNews.map((item) => (
+                      <tr
+                        key={item._id}
+                        className={`hover:bg-brand-cardHover/50 transition-colors ${
+                          !item.isActive ? 'opacity-60' : ''
+                        }`}
+                      >
+                        <td className="px-5 py-3.5 font-mono text-slate-400 whitespace-nowrap">
+                          #{item.order}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          {item.tag ? (
+                            <span className="px-2 py-0.5 rounded bg-[#F3E6CD] text-[#0B1220] text-[10px] font-extrabold uppercase tracking-wider">
+                              {item.tag}
+                            </span>
+                          ) : (
+                            <span className="text-slate-500">—</span>
+                          )}
+                        </td>
+                        <td className="px-5 py-3.5 max-w-md">
+                          <div className="font-semibold text-white">{item.title}</div>
+                          {item.summary && (
+                            <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                              {item.summary}
+                            </div>
+                          )}
+                          {item.link && (
+                            <a
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-[11px] text-brand-gold hover:underline mt-0.5"
+                            >
+                              <span>External link attached</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <button
+                            onClick={() => handleToggleNewsActive(item)}
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
+                              item.isActive
+                                ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                                : 'bg-slate-700 text-slate-400 border-slate-600'
+                            }`}
+                          >
+                            {item.isActive ? 'Live' : 'Hidden'}
+                          </button>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap text-right space-x-2">
+                          <button
+                            onClick={() => {
+                              setEditingNews(item);
+                              setIsNewsModalOpen(true);
+                            }}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0B1220] text-slate-300 hover:text-white border border-brand-border text-xs font-medium"
+                          >
+                            <Edit className="w-3.5 h-3.5" />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            onClick={() => handleDeleteNews(item._id)}
+                            className="p-1.5 rounded-md bg-[#0B1220] text-red-400 hover:text-red-300 border border-brand-border"
+                            title="Delete Market News"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+
+                    {marketNews.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="px-5 py-12 text-center text-slate-500">
+                          {newsLoading
+                            ? 'Loading market news...'
+                            : 'No market news headlines yet. Click "Add Market News" to create one.'}
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         )}
@@ -1362,6 +1588,150 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             </form>
 
+          </div>
+        </div>
+      )}
+
+      {/* MARKET NEWS MODAL (ADD / EDIT) */}
+      {isNewsModalOpen && editingNews && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-lg rounded-2xl bg-[#14233D] border border-brand-border p-6 shadow-2xl text-left max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-brand-border mb-4">
+              <h3 className="text-lg font-bold text-white">
+                {editingNews._id ? 'Edit Market News' : 'Add Market News Headline'}
+              </h3>
+              <button
+                onClick={() => setIsNewsModalOpen(false)}
+                className="text-slate-400 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveNews} className="space-y-3.5 text-xs">
+              <div>
+                <label className="block font-medium text-slate-300 mb-1">
+                  Headline Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  maxLength={240}
+                  value={editingNews.title || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, title: e.target.value })}
+                  placeholder="e.g. RBI Repo Rate Outlook 2026: Key Takeaways for Market Learners"
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white focus:border-brand-gold focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-medium text-slate-300 mb-1">
+                    Badge Tag (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={24}
+                    value={editingNews.tag ?? ''}
+                    onChange={(e) =>
+                      setEditingNews({ ...editingNews, tag: e.target.value.toUpperCase() })
+                    }
+                    placeholder="UPDATE, BREAKING, IPO..."
+                    className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white uppercase focus:border-brand-gold focus:outline-none"
+                  />
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {['UPDATE', 'BREAKING', 'POLICY', 'IPO', 'GLOBAL'].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setEditingNews({ ...editingNews, tag: preset })}
+                        className="px-2 py-0.5 rounded bg-[#0B1220] border border-brand-border text-[10px] text-slate-300 hover:border-brand-gold hover:text-brand-gold"
+                      >
+                        {preset}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setEditingNews({ ...editingNews, tag: '' })}
+                      className="px-2 py-0.5 rounded bg-[#0B1220] border border-brand-border text-[10px] text-slate-400 hover:text-white"
+                    >
+                      None
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-medium text-slate-300 mb-1">
+                    Display Order
+                  </label>
+                  <input
+                    type="number"
+                    value={editingNews.order ?? 0}
+                    onChange={(e) =>
+                      setEditingNews({ ...editingNews, order: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white focus:border-brand-gold focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-medium text-slate-300 mb-1">
+                  Summary / Educational Context (Shown in View All popup)
+                </label>
+                <textarea
+                  rows={3}
+                  value={editingNews.summary || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, summary: e.target.value })}
+                  placeholder="Brief explanation or educational context for this headline..."
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white focus:border-brand-gold focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block font-medium text-slate-300 mb-1">
+                  External Reference Link (Optional)
+                </label>
+                <input
+                  type="url"
+                  value={editingNews.link || ''}
+                  onChange={(e) => setEditingNews({ ...editingNews, link: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 rounded-lg bg-[#0B1220] border border-brand-border text-white focus:border-brand-gold focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  id="news-active"
+                  checked={editingNews.isActive ?? true}
+                  onChange={(e) =>
+                    setEditingNews({ ...editingNews, isActive: e.target.checked })
+                  }
+                  className="h-4 w-4 rounded border-brand-border bg-[#0B1220] text-brand-gold"
+                />
+                <label htmlFor="news-active" className="text-slate-300">
+                  Live (Visible in top Market News ticker & View All modal)
+                </label>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-brand-border">
+                <button
+                  type="button"
+                  onClick={() => setIsNewsModalOpen(false)}
+                  className="px-4 py-2 text-slate-400 hover:text-white"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-brand-gold text-slate-950 font-bold"
+                >
+                  Save News
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -25,7 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   };
 
   return (
-    <section id="home" className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+    <section id="home" className="relative pt-36 pb-16 lg:pt-44 lg:pb-24 overflow-hidden">
       {/* Background Decorative Gradients & Grid */}
       <div className="absolute inset-0 bg-[#0B1220] pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />

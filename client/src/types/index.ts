@@ -60,3 +60,16 @@ export interface AdminUser {
   role: string;
   lastLogin?: string;
 }
+
+export interface MarketNews {
+  _id: string;
+  title: string;
+  tag?: string;
+  summary?: string;
+  link?: string;
+  isActive: boolean;
+  order: number;
+  publishedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}

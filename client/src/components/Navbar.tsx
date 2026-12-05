@@ -1,13 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, MessageCircle, FileText, BookOpen, ShieldCheck } from 'lucide-react';
 import { useSettings } from '../context/SettingsContext';
+import { MarketNews } from '../types';
+import { MarketNewsBar } from './MarketNewsBar';
 
 interface NavbarProps {
   onOpenFreeGuide: () => void;
   onOpenTalkToExpert: () => void;
+  marketNews?: MarketNews[];
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenFreeGuide, onOpenTalkToExpert }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenFreeGuide,
+  onOpenTalkToExpert,
+  marketNews = [],
+}) => {
   const { settings, getWhatsAppLink } = useSettings();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,13 +38,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenFreeGuide, onOpenTalkToExp
   ];
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'glass-nav py-3 shadow-lg shadow-black/30'
-          : 'bg-transparent py-5'
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50">
+      {/* Top Live Market News Ticker */}
+      <MarketNewsBar news={marketNews} />
+
+      <nav
+        className={`transition-all duration-300 ${
+          isScrolled
+            ? 'glass-nav py-3 shadow-lg shadow-black/30'
+            : 'bg-[#0B1220]/70 backdrop-blur-md py-4 border-b border-brand-border/30'
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo & Name */}
@@ -177,6 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenFreeGuide, onOpenTalkToExp
           </div>
         </div>
       )}
-    </nav>
+      </nav>
+    </header>
   );
 };

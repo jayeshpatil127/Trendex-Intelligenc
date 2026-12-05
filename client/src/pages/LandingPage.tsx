@@ -10,26 +10,34 @@ import { ContactSection } from '../components/ContactSection';
 import { Footer } from '../components/Footer';
 import { FloatingWhatsApp } from '../components/FloatingWhatsApp';
 import { FreeGuideModal } from '../components/FreeGuideModal';
-import { Service } from '../types';
-import { getPublicServices } from '../services/api';
+import { Service, MarketNews } from '../types';
+import { getPublicServices, getPublicMarketNews } from '../services/api';
 
 export const LandingPage: React.FC = () => {
   const [services, setServices] = useState<Service[]>([]);
+  const [marketNews, setMarketNews] = useState<MarketNews[]>([]);
   const [selectedServiceForForm, setSelectedServiceForForm] = useState<string>('Equity Trading Education');
   const [isFreeGuideOpen, setIsFreeGuideOpen] = useState(false);
 
   useEffect(() => {
-    const fetchServices = async () => {
+    const fetchInitialData = async () => {
       try {
-        const data = await getPublicServices();
-        if (data && data.length > 0) {
-          setServices(data);
+        const [servicesData, newsData] = await Promise.allSettled([
+          getPublicServices(),
+          getPublicMarketNews(),
+        ]);
+
+        if (servicesData.status === 'fulfilled' && servicesData.value?.length > 0) {
+          setServices(servicesData.value);
+        }
+        if (newsData.status === 'fulfilled' && newsData.value?.length > 0) {
+          setMarketNews(newsData.value);
         }
       } catch (err) {
-        console.warn('Using default services on landing page');
+        console.warn('Using default fallback data on landing page');
       }
     };
-    fetchServices();
+    fetchInitialData();
   }, []);
 
   const handleSelectService = (title: string) => {
@@ -45,10 +53,11 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#0B1220] text-slate-100 flex flex-col selection:bg-brand-gold/30 selection:text-white">
-      {/* Sticky Responsive Navbar */}
+      {/* Sticky Responsive Navbar + Top Market News Bar */}
       <Navbar
         onOpenFreeGuide={() => setIsFreeGuideOpen(true)}
         onOpenTalkToExpert={handleScrollToExpert}
+        marketNews={marketNews}
       />
 
       {/* Main Sections */}
