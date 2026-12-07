@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="absolute -top-24 left-1/4 w-[420px] h-[420px] bg-brand-gold/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/3 right-0 w-[380px] h-[380px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Hero Content */}
           <div className="lg:col-span-7 space-y-6">

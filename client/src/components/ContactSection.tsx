@@ -36,7 +36,7 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" className="py-20 bg-black border-t border-[#1A1A22]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="max-w-2xl mx-auto text-center mb-14">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
             Contact

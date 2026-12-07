@@ -4,6 +4,26 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .site-container {
+    width: calc(100% - 2rem);
+    max-width: 1700px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 640px) {
+    .site-container {
+      width: calc(100% - 3rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      width: 92%;
+    }
+  }
+}
+
 :root {
   color-scheme: dark;
 }

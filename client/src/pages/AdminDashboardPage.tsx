@@ -439,47 +439,49 @@ export const AdminDashboardPage: React.FC = () => {
     <div className="min-h-screen bg-[#0B1220] text-slate-100 flex flex-col font-sans">
       
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-[#0E1729]/95 border-b border-brand-border/80 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-card to-[#1B2E50] border border-brand-gold/40 flex items-center justify-center font-bold text-brand-gold">
-            T
-          </div>
-          <div>
-            <div className="font-bold text-sm sm:text-base text-white tracking-tight flex items-center gap-2">
-              <span>{settings.brandName || 'Trendex Intelligence'}</span>
-              <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold font-bold">
-                Admin Panel
-              </span>
+      <header className="sticky top-0 z-40 bg-[#0E1729]/95 border-b border-brand-border/80 backdrop-blur-md">
+        <div className="site-container py-3.5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-card to-[#1B2E50] border border-brand-gold/40 flex items-center justify-center font-bold text-brand-gold">
+              T
             </div>
-            <div className="text-[11px] text-slate-400">
-              Logged in as: <span className="text-slate-200">{admin?.email}</span>
+            <div>
+              <div className="font-bold text-sm sm:text-base text-white tracking-tight flex items-center gap-2">
+                <span>{settings.brandName || 'Trendex Intelligence'}</span>
+                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-gold/20 text-brand-gold font-bold">
+                  Admin Panel
+                </span>
+              </div>
+              <div className="text-[11px] text-slate-400">
+                Logged in as: <span className="text-slate-200">{admin?.email}</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            to="/"
-            target="_blank"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-card hover:bg-brand-cardHover border border-brand-border text-slate-300 text-xs font-medium transition-colors"
-          >
-            <Globe className="w-3.5 h-3.5 text-blue-400" />
-            <span>View Public Site</span>
-            <ExternalLink className="w-3 h-3 text-slate-500" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              target="_blank"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-card hover:bg-brand-cardHover border border-brand-border text-slate-300 text-xs font-medium transition-colors"
+            >
+              <Globe className="w-3.5 h-3.5 text-blue-400" />
+              <span>View Public Site</span>
+              <ExternalLink className="w-3 h-3 text-slate-500" />
+            </Link>
 
-          <button
-            onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-semibold transition-colors"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Logout</span>
-          </button>
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-semibold transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Logout</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Body */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="site-container flex-1 py-8">
         
         {/* Navigation Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 border-b border-brand-border/60">

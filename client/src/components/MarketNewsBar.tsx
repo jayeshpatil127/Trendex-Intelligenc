@@ -43,7 +43,7 @@ export const MarketNewsBar: React.FC<MarketNewsBarProps> = ({ news }) => {
   return (
     <>
       <div className="w-full bg-[#050507] border-b border-[#1D1D24] text-white relative z-50">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-3">
+        <div className="site-container h-10 flex items-center justify-between gap-3">
           {/* Left LIVE + MARKET NEWS Badge */}
           <div className="flex items-center gap-2.5 shrink-0">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-brand-gold/50 bg-brand-gold/10 text-[10px] font-bold tracking-wider uppercase text-white">

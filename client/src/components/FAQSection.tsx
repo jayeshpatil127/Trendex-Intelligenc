@@ -33,46 +33,48 @@ export const FAQSection: React.FC = () => {
 
   return (
     <section id="faq" className="py-20 bg-[#050507] border-t border-[#1A1A22]">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
-            FAQ
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Common Questions
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-300">
-            Straightforward answers on how our educational programs work.
-          </p>
-        </div>
+      <div className="site-container">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold mb-2">
+              FAQ
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Common Questions
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-300">
+              Straightforward answers on how our educational programs work.
+            </p>
+          </div>
 
-        <div className="space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <div
-                key={idx}
-                className="rounded-xl bg-[#0D0D11] border border-[#22222B] overflow-hidden transition-colors hover:border-brand-gold/40"
-              >
-                <button
-                  onClick={() => toggleAccordion(idx)}
-                  className="w-full flex items-center justify-between p-5 text-left text-white font-semibold text-sm sm:text-base focus:outline-none"
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-xl bg-[#0D0D11] border border-[#22222B] overflow-hidden transition-colors hover:border-brand-gold/40"
                 >
-                  <span className="pr-4">{faq.q}</span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-brand-gold shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : 'text-slate-400'
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-[#22222B] pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  <button
+                    onClick={() => toggleAccordion(idx)}
+                    className="w-full flex items-center justify-between p-5 text-left text-white font-semibold text-sm sm:text-base focus:outline-none"
+                  >
+                    <span className="pr-4">{faq.q}</span>
+                    <ChevronDown
+                      className={`w-5 h-5 text-brand-gold shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-[#22222B] pt-4">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

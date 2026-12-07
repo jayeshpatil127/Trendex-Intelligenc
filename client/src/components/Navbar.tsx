@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             : 'bg-black/80 backdrop-blur-md py-4 border-b border-[#1D1D24]'
         }`}
       >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="flex items-center justify-between">
           {/* Brand Logo & Name */}
           <a href="#home" className="flex items-center gap-3 group">
