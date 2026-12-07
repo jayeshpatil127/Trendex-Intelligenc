@@ -1,8 +1,13 @@
 import axios from 'axios';
 import { Lead, Service, WebsiteSettings, LeadStats, AdminUser, MarketNews } from '../types';
 
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+const apiBaseUrl = configuredApiUrl
+  ? `${configuredApiUrl.replace(/(?:\/api)+$/i, '')}/api`
+  : '/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -122,12 +127,15 @@ export const deleteLeadApi = async (id: string): Promise<{ success: boolean; mes
   return data;
 };
 
-export const exportLeadsCsvUrl = (status?: string, search?: string) => {
-  const query = new URLSearchParams();
-  if (status && status !== 'All') query.append('status', status);
-  if (search) query.append('search', search);
-  const base = import.meta.env.VITE_API_URL || '/api';
-  return `${base}/admin/leads/export?${query.toString()}`;
+export const exportLeadsCsv = async (status?: string, search?: string): Promise<Blob> => {
+  const params: { status?: string; search?: string } = {};
+  if (status && status !== 'All') params.status = status;
+  if (search) params.search = search;
+  const { data } = await api.get<Blob>('/admin/leads/export', {
+    params,
+    responseType: 'blob',
+  });
+  return data;
 };
 
 // Admin Service Management APIs

@@ -30,8 +30,9 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
   'http://127.0.0.1:5173',
+  'https://trendex-intelligence.netlify.app',
   process.env.CLIENT_URL,
-].filter(Boolean);
+].filter(Boolean).map((origin) => origin.replace(/\/+$/, ''));
 
 app.use(
   cors({

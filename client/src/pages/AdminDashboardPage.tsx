@@ -40,7 +40,7 @@ import {
   deleteServiceApi,
   updateSettingsAdminApi,
   changeAdminPasswordApi,
-  exportLeadsCsvUrl,
+  exportLeadsCsv,
   getAllMarketNewsAdminApi,
   createMarketNewsApi,
   updateMarketNewsApi,
@@ -177,6 +177,23 @@ export const AdminDashboardPage: React.FC = () => {
   const handleLogout = () => {
     logout();
     navigate('/admin/login');
+  };
+
+  const handleExportLeads = async () => {
+    try {
+      const csv = await exportLeadsCsv(leadStatusFilter, leadSearch);
+      const downloadUrl = URL.createObjectURL(csv);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = 'leads.csv';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (err) {
+      console.error('Failed to export leads:', err);
+      alert('Failed to export leads. Please try again.');
+    }
   };
 
   // Status Update Handler
@@ -749,14 +766,14 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               {/* Export to CSV Button */}
-              <a
-                href={exportLeadsCsvUrl(leadStatusFilter, leadSearch)}
-                download
+              <button
+                type="button"
+                onClick={handleExportLeads}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition-colors whitespace-nowrap"
               >
                 <FileSpreadsheet className="w-4 h-4" />
                 <span>Export CSV</span>
-              </a>
+              </button>
 
             </div>
 
